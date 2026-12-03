@@ -20,7 +20,7 @@ async function handleLogin(req, res) {
     });
 
     if (!user || !(await bcrypt.compare(result.data.password, user.password))) {
-      res.status(400).send("invalid credentials");
+      return res.status(400).send("invalid credentials");
     }
 
     res.status(200).json({ message: "successful login" });
