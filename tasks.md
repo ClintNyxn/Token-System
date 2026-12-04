@@ -9,12 +9,27 @@
     - verification should bullet proof
         - learn about every situation where verification should fail / pass
 
-## home screen
-1. should show today's date
-2. every student should be able to see their options for today. Breakfast, Lunch, Snacks, Dinner
-    - upon clicking any, 
+## Qr generation apis
+```http
+POST /coupons/qr
+Authorization: Bearer <JWT>
+```
 
+The backend:
+1. Verifies JWT.
+2. Gets student's URN from req.user.sub.
+3. Checks current server date and time.
+4. Determines which meal is currently active.
+5. Checks whether the student is allowed to redeem that meal.
+6. Retrieves the corresponding coupon.
+7. Returns its QR code.
 
+Is the meal currently active?
+        +
+Does the student have a valid coupon?
+        +
+Has it already been redeemed?
+        =
+Can the student receive a usable QR?
 
-## Daily Menu Management
-servers should be able to upload their weekly menu 
+**Important:** Don't trust `req.body.meal` or a client-supplied date/time to decide eligibility. The server determines the actual meal and time. If the client requests a particular meal, validate it against the server's schedule.
