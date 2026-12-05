@@ -33,3 +33,8 @@ Has it already been redeemed?
 Can the student receive a usable QR?
 
 **Important:** Don't trust `req.body.meal` or a client-supplied date/time to decide eligibility. The server determines the actual meal and time. If the client requests a particular meal, validate it against the server's schedule.
+
+
+### questions
+1. i still dont understand how to make the login/signup persistant. is there something im missing?? or is it fine how it is rn?
+2. how do we make token stay in cookie. and will it come with every req automatically? is ther some method to make that happen?
