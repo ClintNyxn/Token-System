@@ -14,5 +14,4 @@ app.post("/signup", handleSignup);
 
 app.post("/login", handleLogin);
 
-
 app.listen("3000", () => { console.log("server be running lads"); });
