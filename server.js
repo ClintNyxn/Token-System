@@ -4,7 +4,7 @@ const handleSignup = require("./services/signup");
 const handleLogin = require("./services/login");
 const authenticate = require("./middleware/authenticate");
 const handleGenerate = require("./services/generate");
-const handleVerifyQr = require("./services/verifyqr");
+const handleVerify = require("./services/verify");
 const cookieParser = require("cookie-parser");
 
 const app = express();
@@ -17,9 +17,11 @@ app.post("/signup", handleSignup);
 app.post("/login", handleLogin);
 
 
-app.get("/generate", authenticate, handleGenerate);
+app.use(authenticate)
 
-app.post('/verify', handleVerifyQr)
+app.get("/generate", handleGenerate);
+
+app.post('/verify', handleVerify)
 
 
 app.listen("3000", () => { console.log("server be running lads"); });

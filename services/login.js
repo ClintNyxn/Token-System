@@ -1,11 +1,14 @@
 require("dotenv").config();
 const { z } = require("zod");
 const bcrypt = require("bcrypt");
-const prisma = require('../lib/prisma')
+const prisma = require("../lib/prisma");
 const jwt = require("jsonwebtoken");
 
 const loginUser = z.object({
-  urn: z .string() .trim().transform((val) => val.toUpperCase()),
+  urn: z
+    .string()
+    .trim()
+    .transform((val) => val.toUpperCase()),
   password: z.string().min(8),
 });
 
@@ -25,7 +28,9 @@ async function handleLogin(req, res) {
       return res.status(400).send("invalid credentials");
     }
 
-    const token = jwt.sign({"sub" : user.urn}, process.env.JWT_SECRET, { expiresIn: "1h" });
+    const token = jwt.sign({ sub: user.urn }, process.env.JWT_SECRET, {
+      expiresIn: "1h",
+    });
     res.cookie("access_token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -33,13 +38,10 @@ async function handleLogin(req, res) {
       maxAge: 60 * 60 * 1000,
       path: "/",
     });
-
-return res.status(200).json({
-  message: "Successful login",
-});
+    return res.status(200).json({ message: "Successful login" });
 
   } catch (err) {
-    console.log(err)
+    console.log(err);
     res.status(500).send("internal server error");
   }
 }

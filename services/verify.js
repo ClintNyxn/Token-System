@@ -1,7 +1,7 @@
 const crypto = require("crypto");
 const prisma = require("../lib/prisma");
 
-async function handleVerifyQr(req, res) {
+async function handleVerify(req, res) {
   try {
     const { couponToken } = req.body;
 
