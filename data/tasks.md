@@ -23,7 +23,8 @@ POST /coupons/qr
 Authorization: Bearer <JWT>
 ```
 ## begin work on Qr Generation api
-3. Checks current server date and time to determines which meal is currently active.
+1. Checks current server date and time to determines which meal is currently active.
+2. how would time even work. like backend time is source of truth, but how would client set their time, based on my time. and then how will their clock keep getting time from mine??
 #### THESE ARE ALL PROTECTED ROUTES HERE (meaning, they're below auth middleware)
 5. GET /generate -> decide meal based on current time + check db to see it's not been redeemed already -> generate and send qr
 4. GET /home -> date, time, which meal time it is, next meal time
