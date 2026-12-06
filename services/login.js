@@ -24,9 +24,19 @@ async function handleLogin(req, res) {
     if (!user || !(await bcrypt.compare(result.data.password, user.password))) {
       return res.status(400).send("invalid credentials");
     }
-    
+
     const token = jwt.sign({"sub" : user.urn}, process.env.JWT_SECRET);
-    res.status(200).json({ message: "successful login", token });
+    res.cookie("access_token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 1000,
+      path: "/",
+    });
+
+return res.status(200).json({
+  message: "Successful login",
+});
 
   } catch (err) {
     console.log(err)
