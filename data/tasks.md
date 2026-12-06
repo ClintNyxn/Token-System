@@ -27,9 +27,14 @@ Authorization: Bearer <JWT>
 2. how would time even work. like backend time is source of truth, but how would client set their time, based on my time. and then how will their clock keep getting time from mine??
 #### THESE ARE ALL PROTECTED ROUTES HERE (meaning, they're below auth middleware)
 5. GET /generate -> decide meal based on current time + check db to see it's not been redeemed already -> generate and send qr
-4. GET /home -> date, time, which meal time it is, next meal time
+    - Original token → goes inside the QR.
+    - Hashed token → stored in PostgreSQL.
+    - Scanner reads original token and sends it to your backend.
+    - Backend hashes it and checks whether it matches a stored coupon.
+
 <!-- extra improvements after this -->
-5. add a refresh button to send req on 
+5. add a refresh button to update time and date ?? 
+6. on the food-server side, they can see face of the person on their screen to check if qr wasnt used by someone else.
 
 **Important:** Don't trust `req.body.meal` or a client-supplied date/time to decide eligibility. The server determines the actual meal and time. If the client requests a particular meal, validate it against the server's schedule.
 
