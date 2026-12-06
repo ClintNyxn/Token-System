@@ -25,7 +25,7 @@ async function handleLogin(req, res) {
       return res.status(400).send("invalid credentials");
     }
 
-    const token = jwt.sign({"sub" : user.urn}, process.env.JWT_SECRET);
+    const token = jwt.sign({"sub" : user.urn}, process.env.JWT_SECRET, { expiresIn: "1h" });
     res.cookie("access_token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
