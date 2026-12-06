@@ -1,4 +1,4 @@
-## authentication
+<!-- ## authentication
 1. check if the login + signup is actually bullet proof
     - if it's not -> document how -> and fix 
     - if it's fine -> move on to jwt
@@ -8,32 +8,23 @@
     - learn about middleware
     - verification should bullet proof
         - learn about every situation where verification should fail / pass
+3. Verifies JWT.
+4. Gets student's URN from req.user.sub. -->
 
-## Qr generation apis
-```http
+## understand workings of Qr generation apis
+```
 POST /coupons/qr
 Authorization: Bearer <JWT>
 ```
-
-The backend:
-1. Verifies JWT.
-2. Gets student's URN from req.user.sub.
-3. Checks current server date and time.
-4. Determines which meal is currently active.
-5. Checks whether the student is allowed to redeem that meal.
-6. Retrieves the corresponding coupon.
-7. Returns its QR code.
-
-Is the meal currently active?
-        +
-Does the student have a valid coupon?
-        +
-Has it already been redeemed?
-        =
-Can the student receive a usable QR?
+## begin work on Qr Generation api
+3. Checks current server date and time to determines which meal is currently active.
+#### THESE ARE ALL PROTECTED ROUTES HERE (meaning, they're below auth middleware)
+5. GET /generate -> decide meal based on current time + check db to see it's not been redeemed already -> generate and send qr
+4. GET /home -> date, time, which meal time it is, next meal time
+<!-- extra improvements after this -->
+5. add a refresh button to send req on 
 
 **Important:** Don't trust `req.body.meal` or a client-supplied date/time to decide eligibility. The server determines the actual meal and time. If the client requests a particular meal, validate it against the server's schedule.
-
 
 ### questions
 1. i still dont understand how to make the login/signup persistant. is there something im missing?? or is it fine how it is rn?
