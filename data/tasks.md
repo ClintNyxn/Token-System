@@ -11,6 +11,12 @@
 3. Verifies JWT.
 4. Gets student's URN from req.user.sub. -->
 
+
+## Change from localStorage method to Cookie method.
+    - how to do it
+    - how to undo it
+    - extra info from chatgpt or whatever
+
 ## understand workings of Qr generation apis
 ```
 POST /coupons/qr
@@ -29,3 +35,5 @@ Authorization: Bearer <JWT>
 ### questions
 1. i still dont understand how to make the login/signup persistant. is there something im missing?? or is it fine how it is rn?
 2. how do we make token stay in cookie. and will it come with every req automatically? is ther some method to make that happen?
+
+## handle situations where people can keep sending consecutive reqs. 

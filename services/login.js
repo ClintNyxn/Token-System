@@ -1,10 +1,12 @@
+require("dotenv").config();
 const { z } = require("zod");
 const bcrypt = require("bcrypt");
 const prisma = require('../lib/prisma')
+const jwt = require("jsonwebtoken");
 
 const loginUser = z.object({
-  urn: z .string() .trim() .length(10) .transform((val) => val.toUpperCase()),
-  password: z.string().trim().min(8),
+  urn: z .string() .trim().transform((val) => val.toUpperCase()),
+  password: z.string().min(8),
 });
 
 async function handleLogin(req, res) {
@@ -22,8 +24,10 @@ async function handleLogin(req, res) {
     if (!user || !(await bcrypt.compare(result.data.password, user.password))) {
       return res.status(400).send("invalid credentials");
     }
+    
+    const token = jwt.sign({"sub" : user.urn}, process.env.JWT_SECRET);
+    res.status(200).json({ message: "successful login", token });
 
-    res.status(200).json({ message: "successful login" });
   } catch (err) {
     console.log(err)
     res.status(500).send("internal server error");

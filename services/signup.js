@@ -3,7 +3,7 @@ const bcrypt = require("bcrypt");
 const prisma = require('../lib/prisma')
 
 const signUpUser = z.object({
-  urn: z .string() .trim() .length(10) .transform((val) => val.toUpperCase()),
+  urn: z .string() .trim().transform((val) => val.toUpperCase()),
   username: z.string().trim(),
   password: z.string().min(8),
 });
@@ -14,11 +14,11 @@ async function handleSignup(req, res) {
     if (!result.success) {
       return res.status(400).json(result.error);
     }
-    
+
     const urnEligible = await prisma.students.findUnique({
       where:{urn:result.data.urn}
     })
-    
+
     if (!urnEligible){
       return res.status(400).send("This URN doesn't exist")
     }
