@@ -3,7 +3,6 @@ const express = require("express");
 const handleSignup = require("./services/signup");
 const handleLogin = require("./services/login");
 const authenticate = require("./middleware/authenticate");
-const handleHome = require("./services/home");
 const handleGenerate = require("./services/generate");
 
 const app = express();

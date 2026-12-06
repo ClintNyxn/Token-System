@@ -19,3 +19,13 @@ model users{
   urn String @id
   password String
 }
+model coupons {
+  id         Int      @id @default(autoincrement())
+  date       DateTime @db.Date
+  urn        String
+  meal       String
+  token_hash String   @unique
+  status     String   @default("unused")
+
+  @@unique([urn, meal, date])
+}

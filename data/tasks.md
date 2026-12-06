@@ -43,3 +43,4 @@ Authorization: Bearer <JWT>
 2. how do we make token stay in cookie. and will it come with every req automatically? is ther some method to make that happen?
 
 ## handle situations where people can keep sending consecutive reqs. 
+## learn about the schema used for user table in prisma. you dont know most of it. it was ai made
