@@ -3,7 +3,7 @@ const bcrypt = require("bcrypt");
 const prisma = require('../lib/prisma')
 
 const signUpUser = z.object({
-  urn: z .string() .trim().transform((val) => val.toUpperCase()),
+  urn: z .string().trim().transform((val) => val.toUpperCase()),
   username: z.string().trim(),
   password: z.string().min(8),
 });

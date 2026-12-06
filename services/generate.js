@@ -28,10 +28,7 @@ async function handleGenerate(req, res) {
     }
 
     const couponToken = crypto.randomBytes(32).toString("hex");
-    const tokenHash = crypto
-      .createHash("sha256")
-      .update(couponToken)
-      .digest("hex");
+    const tokenHash = crypto .createHash("sha256") .update(couponToken) .digest("hex");
 
     if (existingCoupon) {
       await prisma.coupons.update({
