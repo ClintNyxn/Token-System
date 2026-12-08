@@ -17,9 +17,7 @@ app.post("/signup", handleSignup);
 app.post("/login", handleLogin);
 
 
-app.use(authenticate)
-
-app.get("/generate", handleGenerate);
+app.get("/generate",authenticate, handleGenerate);
 
 app.post('/verify', handleVerify)
 

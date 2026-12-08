@@ -44,3 +44,7 @@ Authorization: Bearer <JWT>
 
 ## handle situations where people can keep sending consecutive reqs. 
 ## learn about the schema used for user table in prisma. you dont know most of it. it was ai made
+
+
+## under stand why verify is in the way it is
+## implement RBAC/ABAC
