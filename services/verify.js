@@ -51,4 +51,4 @@ async function handleVerify(req, res) {
   }
 }
 
-module.exports = handleVerifyQr
+module.exports = handleVerify

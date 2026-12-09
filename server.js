@@ -1,4 +1,6 @@
 const express = require("express");
+const cors = require("cors");
+
 
 const handleSignup = require("./services/signup");
 const handleLogin = require("./services/login");
@@ -8,8 +10,11 @@ const handleVerify = require("./services/verify");
 const cookieParser = require("cookie-parser");
 
 const app = express();
+
 app.use(express.json());
 app.use(cookieParser());
+app.use(express.static('client/dist'))
+app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 
 app.get("/", (req, res) => { res.send("Welcome to Token System. login / signup"); });
 

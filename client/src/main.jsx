@@ -1,11 +1,6 @@
 import { createRoot } from "react-dom/client";
+import App from "./app"
 
-function Main(){
-    return(
-        <div className="h-screen w-screen flex justify-center items-center">
-            <span>Welcome to Token System, Never forget a coupon again</span>
-        </div>
-    )
-}
+console.log("hello funny lookin' user.")
 
-createRoot(document.querySelector("#root")).render(<Main/>)
+createRoot(document.querySelector("#root")).render(<App/>)
