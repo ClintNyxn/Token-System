@@ -5,11 +5,7 @@ const prisma = require("../lib/prisma");
 async function handleGenerate(req, res) {
   try {
     const { currentMeal, nextMeal } = getMeal();
-    const date = new Date(
-      new Date().toLocaleDateString("en-CA", {
-        timeZone: "Asia/Kolkata",
-      }) + "T00:00:00.000Z",
-    );
+    const date = new Date( new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata", }) + "T00:00:00.000Z",);
 
     if (!currentMeal) {
       return res.status(400).json({ message: "Not meal time yet", nextMeal });

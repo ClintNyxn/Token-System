@@ -17,7 +17,7 @@ async function handleLogin(req, res) {
     const result = loginUser.safeParse(req.body);
 
     if (!result.success) {
-      return res.json(result.error);
+      return res.json(result.error)
     }
 
     const user = await prisma.users.findUnique({
@@ -28,9 +28,12 @@ async function handleLogin(req, res) {
       return res.status(400).send("invalid credentials");
     }
 
-    const token = jwt.sign({ sub: user.urn }, process.env.JWT_SECRET, {
-      expiresIn: "1h",
-    });
+    const token = jwt.sign(
+      { sub: user.urn }, 
+      process.env.JWT_SECRET, 
+      {expiresIn: "1h"}
+    );
+
     res.cookie("access_token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",

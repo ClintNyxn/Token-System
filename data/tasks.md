@@ -48,3 +48,5 @@ Authorization: Bearer <JWT>
 
 ## under stand why verify is in the way it is
 ## implement RBAC/ABAC
+
+verify.js should be a middleware
