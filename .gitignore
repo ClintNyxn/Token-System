@@ -1,3 +1,14 @@
+# Dependencies
 node_modules/
-/generated/prisma
+
+# Environment
 .env
+.env.*
+
+# Generated files
+/generated/prisma
+/client/dist/
+
+# Local data
+/data/
+add_students.js
