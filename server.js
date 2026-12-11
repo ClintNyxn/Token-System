@@ -1,13 +1,14 @@
 const express = require("express");
 const cors = require("cors");
-
+const cookieParser = require("cookie-parser");
 
 const handleSignup = require("./services/signup");
 const handleLogin = require("./services/login");
 const authenticate = require("./middleware/authenticate");
 const handleGenerate = require("./services/generate");
 const handleVerify = require("./services/verify");
-const cookieParser = require("cookie-parser");
+const getMeal = require("./services/utils/getMeal");
+const handleProfile = require("./services/profile");
 
 const app = express();
 
@@ -21,10 +22,11 @@ app.get("/", (req, res) => { res.send("Welcome to Token System. login / signup")
 app.post("/signup", handleSignup);
 app.post("/login", handleLogin);
 
-
 app.get("/generate",authenticate, handleGenerate);
+app.get('/meal', authenticate, (req,res)=>{ res.json(getMeal()) })
+app.get("/profile", authenticate, handleProfile);
 
-app.post('/verify', handleVerify)
+app.post('/verify', handleVerify) // should have an authorize middleware.
 
 
 app.listen("3000", () => { console.log("server be running lads"); });

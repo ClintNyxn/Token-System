@@ -1,5 +1,6 @@
-
 import { useState } from "react";
+import { useNavigate } from "react-router";
+
 
 function Login() {
   const [urn, setUrn] = useState("");
@@ -7,6 +8,8 @@ function Login() {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
 
   async function handleLogin(e) {
     e.preventDefault();
@@ -31,6 +34,8 @@ function Login() {
 
       setMessage(data.message);
       setMessageType("success");
+      navigate("/home");
+
     } catch (err) {
       setMessage(err.message);
       setMessageType("error");
