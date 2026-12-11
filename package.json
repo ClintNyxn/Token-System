@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "setup": "npm install && npm install --prefix client && npm run build --prefix client && npx primsa generate",
+    "setup": "npm install && npm install --prefix client && npm run build --prefix client && npx prisma generate",
     "start": "npx nodemon server.js"
   },
   "repository": {
