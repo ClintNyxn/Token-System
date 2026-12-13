@@ -22,11 +22,12 @@ app.get("/", (req, res) => { res.send("Welcome to Token System. login / signup")
 app.post("/signup", handleSignup);
 app.post("/login", handleLogin);
 
-app.get("/generate",authenticate, handleGenerate);
+app.post("/generate",authenticate, handleGenerate);
 app.get('/meal', authenticate, (req,res)=>{ res.json(getMeal()) })
 app.get("/profile", authenticate, handleProfile);
 
 app.post('/verify', handleVerify) // should have an authorize middleware.
 
 
-app.listen("3000", () => { console.log("server be running lads"); });
+// app.listen(3000, '0.0.0.0',() => { console.log("server be running lads"); });
+app.listen(3000,() => { console.log("server be running lads"); });

@@ -3,7 +3,8 @@ function getMeal() {
 
   const currentTime = new Date( now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
 
-  const minutes = currentTime.getHours() * 60 + currentTime.getMinutes();
+  // const minutes = currentTime.getHours() * 60 + currentTime.getMinutes();
+  const minutes = 9 * 60 
 
   const currentDate = now.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", });
 

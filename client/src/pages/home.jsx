@@ -83,8 +83,9 @@ function Home() {
   const bg = dark ? "bg-[#191919]" : "bg-[#f5f5f4]";
   const surface = dark ? "bg-[#202020]" : "bg-white";
   const text = dark ? "text-[#eeeeee]" : "text-[#202020]";
-  const muted = dark ? "text-[#888888]" : "text-[#888888]";
+  const muted = "text-[#888888]";
   const subtle = dark ? "bg-[#303030]" : "bg-[#f1f1ef]";
+
   const button = dark
     ? "bg-white text-black hover:bg-gray-200"
     : "bg-[#202020] text-white hover:bg-black";
@@ -100,77 +101,86 @@ function Home() {
   const meal = mealData.currentMeal || mealData.nextMeal;
 
   return (
-    <div className={`min-h-screen ${bg} ${text} transition-colors`}>
+    <div className={`min-h-screen ${bg} ${text}`}>
 
       {/* Header */}
-      <header className={`h-20 ${surface} px-5 sm:px-10 flex items-center justify-between`}>
+      <header className={`h-20 ${surface} px-5 sm:px-10 flex items-center justify-between relative`}>
 
         <h1 className="font-bold text-lg tracking-tight">
           Token System.
         </h1>
 
         {/* Date and Time */}
-        <div className="absolute left-1/2 -translate-x-1/2 text-center">
+        <div className="absolute left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
           <p className="text-sm font-semibold">
-            {mealData.currentDate}
-          </p>
-          <p className={`text-xs ${muted} mt-1`}>
-            {mealData.currentTime}
+            {mealData.currentDate} - {mealData.currentTime}
           </p>
         </div>
 
-        {/* Profile */}
-        <div className="relative">
+        {/* Theme and Profile */}
+        <div className="flex items-center gap-3">
+
+          {/* Theme Toggle */}
           <button
-            onClick={() => setShowProfile(!showProfile)}
-            className={`flex items-center gap-2 sm:gap-3 ${subtle} rounded-lg px-3 py-2 text-sm`}
+            onClick={() => setDark(!dark)}
+            className={`w-9 h-9 rounded-lg ${subtle} flex items-center justify-center text-sm`}
+            aria-label="Toggle theme"
+            title={dark ? "Switch to light mode" : "Switch to dark mode"}
           >
-            <div className="text-right hidden sm:block">
-              <p className="font-medium">{profile.username}</p>
-              <p className={`text-xs ${muted}`}>{profile.urn}</p>
-            </div>
-            <div className={`w-8 h-8 rounded-full ${dark ? "bg-[#444]" : "bg-[#dededb]"} flex items-center justify-center font-semibold`}>
-              {profile.username?.charAt(0).toUpperCase()}
-            </div>
+            <i className={`fa-solid ${dark ? "fa-sun" : "fa-moon"}`}></i>
           </button>
 
-          {showProfile && (
-            <div className={`absolute right-0 top-12 z-10 w-56 ${surface} rounded-lg p-4 shadow-lg`}>
-              <p className="font-semibold text-sm">{profile.username}</p>
-              <p className={`text-xs ${muted} mt-1`}>{profile.urn}</p>
+          {/* Profile */}
+          <div className="relative">
+            <button
+              onClick={() => setShowProfile(!showProfile)}
+              className={`flex items-center gap-2 sm:gap-3 ${subtle} rounded-lg px-3 py-2 text-sm`}
+            >
+              <div className="text-right hidden sm:block">
+                <p className="font-medium">{profile.username}</p>
+                <p className={`text-xs ${muted}`}>{profile.urn}</p>
+              </div>
 
-              <div className={`h-px ${dark ? "bg-[#383838]" : "bg-[#eeeeee]"} my-3`} />
+              <div className={`w-8 h-8 rounded-full ${dark ? "bg-[#444]" : "bg-[#dededb]"} flex items-center justify-center font-semibold`}>
+                {profile.username?.charAt(0).toUpperCase()}
+              </div>
+            </button>
 
-              <button
-                onClick={() => setDark(!dark)}
-                className={`w-full text-left text-sm py-2 ${muted}`}
-              >
-                {dark ? "Light mode" : "Dark mode"}
-              </button>
-            </div>
-          )}
+            {showProfile && (
+              <div className={`absolute right-0 top-12 z-10 w-56 ${surface} rounded-lg p-4 shadow-lg`}>
+                <p className="font-semibold text-sm">{profile.username}</p>
+                <p className={`text-xs ${muted} mt-1`}>{profile.urn}</p>
+              </div>
+            )}
+          </div>
+
         </div>
-
       </header>
 
       {/* Main */}
-      <main className="w-full px-5 sm:px-10 lg:px-16 py-10 sm:py-14">
+      <main className="w-full px-5 sm:px-10 lg:px-16 py-8 sm:py-10">
 
         {/* Meal Information */}
-        <div className={`${surface} rounded-lg p-6 sm:p-10`}>
-          <p className={`text-sm ${muted}`}>
+        <div
+          className={`${surface} rounded-lg transition-transform duration-700 ease-in-out overflow-hidden ${
+            qr ? "-translate-y-2 p-4 sm:p-5" : "translate-y-0 p-5 sm:p-7"
+          }`}
+        >
+          <p className={`text-xs ${muted}`}>
             {mealData.currentMeal ? "Current Meal" : "Next Meal"}
           </p>
 
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mt-3">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-2">
 
             <div>
-              <h2 className="text-3xl sm:text-4xl font-semibold capitalize">
+              <h2 className={`font-semibold capitalize ${
+                qr ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"
+              }`}>
                 {meal?.name || "No upcoming meals"}
               </h2>
 
               {meal && (
-                <p className={`text-sm ${muted} mt-2`}>
+                <p className={`text-xs ${muted} mt-1`}>
                   {mealData.currentMeal
                     ? "Currently active"
                     : `Starts at ${meal.start}`}
@@ -182,9 +192,9 @@ function Home() {
               <button
                 onClick={generateCoupon}
                 disabled={loading}
-                className={`${button} rounded-lg px-8 py-3 text-sm font-medium transition disabled:opacity-50`}
+                className={`${button} rounded-lg px-6 py-3 text-sm font-medium transition disabled:opacity-50`}
               >
-                {loading ? "Generating..." : "Generate Coupon"}
+                {loading ? "Generating..." : qr ? "Generate Again" : "Generate Coupon"}
               </button>
             )}
 
@@ -193,25 +203,25 @@ function Home() {
 
         {/* Response */}
         {message && (
-          <div className={`${subtle} rounded-lg p-4 mt-5 text-sm`}>
+          <div className={`${subtle} rounded-lg p-4 mt-4 text-sm`}>
             {message}
           </div>
         )}
 
         {/* QR Code */}
         {qr && (
-          <div className={`${surface} rounded-lg mt-5 p-6 sm:p-10 flex flex-col items-center`}>
-            <h3 className="font-semibold">Your Meal Coupon</h3>
+          <div className={`${surface} rounded-lg mt-4 p-6 sm:p-10 flex flex-col items-center animate-[fadeIn_700ms_ease-in-out]`}>
+            <h3 className="font-semibold text-lg">Your Meal Coupon</h3>
 
             <div className="bg-white rounded-lg p-3 mt-5">
               <img
                 src={qr}
                 alt="Coupon QR Code"
-                className="w-48 h-48 sm:w-56 sm:h-56"
+                className="w-[280px] h-[280px] sm:w-[340px] sm:h-[340px]"
               />
             </div>
 
-            <p className={`text-xs ${muted} mt-4`}>
+            <p className={`text-xs ${muted} mt-5`}>
               Show this QR code at the counter.
             </p>
           </div>
