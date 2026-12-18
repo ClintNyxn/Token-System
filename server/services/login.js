@@ -25,7 +25,7 @@ async function handleLogin(req, res) {
     });
 
     if (!user || !(await bcrypt.compare(result.data.password, user.password))) {
-      return res.status(400).send("invalid credentials");
+      return res.status(400).json({"error":"invalid credentials"});
     }
 
     const token = jwt.sign(
@@ -45,7 +45,7 @@ async function handleLogin(req, res) {
 
   } catch (err) {
     console.log(err);
-    res.status(500).send("internal server error");
+    res.status(500).json({"error": "internal server error"});
   }
 }
 

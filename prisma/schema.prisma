@@ -11,14 +11,22 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Role {
+  user
+  admin
+} 
+
 model students{
   urn String @id
   username String
 }
+
 model users{
   urn String @id
   password String
+  role Role @default(user) not null
 }
+
 model coupons {
   id         Int      @id @default(autoincrement())
   date       DateTime @db.Date
