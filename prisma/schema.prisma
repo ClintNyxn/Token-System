@@ -24,7 +24,7 @@ model students{
 model users{
   urn String @id
   password String
-  role Role @default(user) not null
+  role Role @default(user)
 }
 
 model coupons {
